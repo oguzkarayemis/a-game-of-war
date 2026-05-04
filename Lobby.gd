@@ -2,7 +2,7 @@ extends Control
 
 var host_btn: Button
 var join_btn: Button
-var ip_input: LineEdit
+var code_input: LineEdit
 var status_lbl: Label
 
 func _ready():
@@ -52,12 +52,14 @@ func _ready():
 	hbox.add_theme_constant_override("separation", 15)
 	btn_vbox.add_child(hbox)
 	
-	ip_input = LineEdit.new()
-	ip_input.placeholder_text = tr("IP_PLACEHOLDER")
-	ip_input.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	ip_input.custom_minimum_size = Vector2(0, 80)
-	ip_input.add_theme_font_size_override("font_size", 24)
-	hbox.add_child(ip_input)
+	code_input = LineEdit.new()
+	code_input.placeholder_text = tr("IP_PLACEHOLDER")
+	code_input.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	code_input.custom_minimum_size = Vector2(0, 80)
+	code_input.add_theme_font_size_override("font_size", 24)
+	code_input.max_length = 4
+	code_input.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hbox.add_child(code_input)
 	
 	join_btn = Button.new()
 	join_btn.text = "BTN_JOIN"
@@ -75,6 +77,7 @@ func _ready():
 	
 	NetworkManager.connection_established.connect(_on_connection_established)
 	NetworkManager.connection_failed.connect(_on_connection_failed)
+	NetworkManager.room_code_generated.connect(_on_room_code_generated)
 	
 	var lang_box = HBoxContainer.new()
 	lang_box.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -109,29 +112,34 @@ func _on_language_selected(index: int):
 		NetworkManager.change_language("tr")
 	
 	# Placeholder text manually update since it's not auto-translated like text
-	ip_input.placeholder_text = tr("IP_PLACEHOLDER")
+	code_input.placeholder_text = tr("IP_PLACEHOLDER")
+
 
 func _on_host_pressed():
 	host_btn.disabled = true
 	join_btn.disabled = true
-	ip_input.editable = false
-	status_lbl.text = "MSG_HOST_WAITING"
-	status_lbl.modulate = Color(0.2, 0.8, 0.2)
+	code_input.editable = false
+	status_lbl.text = tr("MSG_CONNECTING")
+	status_lbl.modulate = Color(0.8, 0.8, 0.2)
 	NetworkManager.host_game()
 
+func _on_room_code_generated(code: String):
+	status_lbl.text = tr("MSG_HOST_WAITING") % code
+	status_lbl.modulate = Color(0.2, 0.8, 0.2)
+
 func _on_join_pressed():
-	var ip = ip_input.text.strip_edges()
-	ip = ip.replace("http://", "").replace("https://", "") # http girilirse temizle
-	
-	if ip == "":
-		ip = "127.0.0.1" # Boşsa localhhost
-	
+	var code = code_input.text.strip_edges().to_upper()
+	if code.length() == 0:
+		status_lbl.text = tr("MSG_CONN_FAILED")
+		status_lbl.modulate = Color(1.0, 0.2, 0.2)
+		return
+		
 	host_btn.disabled = true
 	join_btn.disabled = true
-	ip_input.editable = false
-	status_lbl.text = tr("MSG_CONNECTING") % ip
+	code_input.editable = false
+	status_lbl.text = tr("MSG_CONNECTING")
 	status_lbl.modulate = Color(0.8, 0.8, 0.2)
-	NetworkManager.join_game(ip)
+	NetworkManager.join_game(code)
 
 func _on_connection_established(_is_host):
 	status_lbl.text = "MSG_CONNECTED"
@@ -142,6 +150,6 @@ func _on_connection_established(_is_host):
 func _on_connection_failed():
 	host_btn.disabled = false
 	join_btn.disabled = false
-	ip_input.editable = true
+	code_input.editable = true
 	status_lbl.text = "MSG_CONN_FAILED"
 	status_lbl.modulate = Color(1.0, 0.2, 0.2)

@@ -422,8 +422,6 @@ func _update_turn_ui():
 func _input(event):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		_handle_click(event.position)
-	elif event is InputEventScreenTouch and event.pressed:
-		_handle_click(event.position)
 
 func _handle_click(mouse_pos: Vector2):
 	var camera = get_viewport().get_camera_3d()
@@ -445,6 +443,9 @@ func _process_grid_click(x: int, y: int):
 	
 	# YERLEŞİM AŞAMASI (DEPLOYMENT) TIKLAMALARI
 	if current_state == GameState.DEPLOYMENT_NORTH or current_state == GameState.DEPLOYMENT_SOUTH:
+		if is_my_deployment_ready:
+			return
+			
 		var is_north = current_state == GameState.DEPLOYMENT_NORTH
 		var faction = Unit.Faction.NORTH if is_north else Unit.Faction.SOUTH
 		

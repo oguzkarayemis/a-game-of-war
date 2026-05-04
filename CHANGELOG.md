@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v0.1.2-alpha] - 2026-05-04
+
+### Added
+- **WebRTC P2P Architecture & Cloud Signaling Server:** Replaced the legacy ENet local multiplayer with a full WebRTC P2P network implementation. Successfully integrated and deployed a dedicated Node.js signaling server to Render to enable global matchmaking. Bypassed internal Godot 4 `libdatachannel` bugs by manually invoking `create_offer()` during the handshake.
+
+### Fixed
+- **Mobile Double-Tap Issue:** Fixed a bug where placing a unit on mobile immediately undid the action due to Godot's "Emulate Mouse From Touch" causing double inputs. Handled by ignoring redundant touch events in favor of the emulated mouse button events.
+- **Desktop Post-Deployment Unit Vanishing:** Fixed a bug where interacting with deployed units while waiting for the opponent's ready signal would trigger the undo mechanism, returning units to the hidden inventory. Map interactions are now locked when in the "Ready" state.
+
 ## [v0.1.1-alpha] - 2026-05-04
 
 ### Added
