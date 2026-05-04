@@ -57,3 +57,6 @@ func _on_connected_fail():
 func _on_server_disconnected():
 	print("Sunucu koptu!")
 	opponent_disconnected.emit()
+
+func change_language(language_code: String):
+	TranslationServer.set_locale(language_code)

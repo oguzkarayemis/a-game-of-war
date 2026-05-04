@@ -19,14 +19,14 @@ func _ready():
 	panel.add_child(vbox)
 	
 	var title = Label.new()
-	title.text = "A GAME OF WAR"
+	title.text = "LOBBY_TITLE"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 64)
 	title.modulate = Color(0.8, 0.7, 0.5) # Pirinç rengi
 	vbox.add_child(title)
 	
 	var subtitle = Label.new()
-	subtitle.text = "P2P Taktiksel Savaş Ağı"
+	subtitle.text = "LOBBY_SUBTITLE"
 	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	subtitle.add_theme_font_size_override("font_size", 24)
 	vbox.add_child(subtitle)
@@ -42,7 +42,7 @@ func _ready():
 	margin.add_child(btn_vbox)
 	
 	host_btn = Button.new()
-	host_btn.text = "OYUN KUR (Kurucu / Güney)"
+	host_btn.text = "BTN_HOST"
 	host_btn.custom_minimum_size = Vector2(0, 80)
 	host_btn.add_theme_font_size_override("font_size", 28)
 	host_btn.pressed.connect(_on_host_pressed)
@@ -53,21 +53,21 @@ func _ready():
 	btn_vbox.add_child(hbox)
 	
 	ip_input = LineEdit.new()
-	ip_input.placeholder_text = "Kurucunun IP Adresini Girin (Örn: 192.168.1.15)"
+	ip_input.placeholder_text = tr("IP_PLACEHOLDER")
 	ip_input.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ip_input.custom_minimum_size = Vector2(0, 80)
 	ip_input.add_theme_font_size_override("font_size", 24)
 	hbox.add_child(ip_input)
 	
 	join_btn = Button.new()
-	join_btn.text = "BAĞLAN (Katılımcı / Kuzey)"
+	join_btn.text = "BTN_JOIN"
 	join_btn.custom_minimum_size = Vector2(300, 80)
 	join_btn.add_theme_font_size_override("font_size", 24)
 	join_btn.pressed.connect(_on_join_pressed)
 	hbox.add_child(join_btn)
 	
 	status_lbl = Label.new()
-	status_lbl.text = "Bekleniyor..."
+	status_lbl.text = "MSG_WAITING"
 	status_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	status_lbl.add_theme_font_size_override("font_size", 20)
 	status_lbl.modulate = Color(0.5, 0.5, 0.5)
@@ -75,12 +75,47 @@ func _ready():
 	
 	NetworkManager.connection_established.connect(_on_connection_established)
 	NetworkManager.connection_failed.connect(_on_connection_failed)
+	
+	var lang_box = HBoxContainer.new()
+	lang_box.alignment = BoxContainer.ALIGNMENT_CENTER
+	lang_box.add_theme_constant_override("separation", 10)
+	btn_vbox.add_child(lang_box)
+	
+	var lang_lbl = Label.new()
+	lang_lbl.text = "Language: "
+	lang_lbl.add_theme_font_size_override("font_size", 16)
+	lang_box.add_child(lang_lbl)
+	
+	var lang_btn = OptionButton.new()
+	lang_btn.add_item("English", 0)
+	lang_btn.add_item("Türkçe", 1)
+	
+	# Set current selection based on OS language if possible, else English
+	var os_locale = TranslationServer.get_locale()
+	if os_locale.begins_with("tr"):
+		lang_btn.select(1)
+		_on_language_selected(1)
+	else:
+		lang_btn.select(0)
+		_on_language_selected(0)
+		
+	lang_btn.item_selected.connect(_on_language_selected)
+	lang_box.add_child(lang_btn)
+
+func _on_language_selected(index: int):
+	if index == 0:
+		NetworkManager.change_language("en")
+	elif index == 1:
+		NetworkManager.change_language("tr")
+	
+	# Placeholder text manually update since it's not auto-translated like text
+	ip_input.placeholder_text = tr("IP_PLACEHOLDER")
 
 func _on_host_pressed():
 	host_btn.disabled = true
 	join_btn.disabled = true
 	ip_input.editable = false
-	status_lbl.text = "Oyun kuruldu. Karşı tarafın bağlanması bekleniyor..."
+	status_lbl.text = "MSG_HOST_WAITING"
 	status_lbl.modulate = Color(0.2, 0.8, 0.2)
 	NetworkManager.host_game()
 
@@ -94,12 +129,12 @@ func _on_join_pressed():
 	host_btn.disabled = true
 	join_btn.disabled = true
 	ip_input.editable = false
-	status_lbl.text = "Bağlanılıyor: " + ip + "..."
+	status_lbl.text = tr("MSG_CONNECTING") % ip
 	status_lbl.modulate = Color(0.8, 0.8, 0.2)
 	NetworkManager.join_game(ip)
 
 func _on_connection_established(_is_host):
-	status_lbl.text = "BAĞLANTI BAŞARILI! Savaş alanına geçiliyor..."
+	status_lbl.text = "MSG_CONNECTED"
 	status_lbl.modulate = Color(0.2, 1.0, 0.2)
 	await get_tree().create_timer(1.0).timeout
 	get_tree().change_scene_to_file("res://main.tscn")
@@ -108,5 +143,5 @@ func _on_connection_failed():
 	host_btn.disabled = false
 	join_btn.disabled = false
 	ip_input.editable = true
-	status_lbl.text = "BAĞLANTI BAŞARISIZ! IP adresini kontrol edin."
+	status_lbl.text = "MSG_CONN_FAILED"
 	status_lbl.modulate = Color(1.0, 0.2, 0.2)

@@ -101,7 +101,7 @@ func _setup_ui():
 	margin.add_child(vbox)
 	
 	var title = Label.new()
-	title.text = "A GAME OF WAR"
+	title.text = "LOBBY_TITLE"
 	title.add_theme_font_size_override("font_size", 28)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.modulate = Color(0.8, 0.8, 0.8)
@@ -114,7 +114,7 @@ func _setup_ui():
 	vbox.add_child(restart_margin)
 	
 	var restart_btn = Button.new()
-	restart_btn.text = "🔄 Haritayı Yeniden Üret"
+	restart_btn.text = "BTN_REGEN_MAP"
 	restart_btn.add_theme_font_size_override("font_size", 20)
 	restart_btn.pressed.connect(func(): get_tree().reload_current_scene())
 	restart_margin.add_child(restart_btn)
@@ -131,21 +131,21 @@ func _setup_ui():
 	vbox.add_child(HSeparator.new())
 	
 	var status_title = Label.new()
-	status_title.text = "--- AKTİF SEÇİM ---"
+	status_title.text = "TITLE_ACTIVE_SEL"
 	status_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	status_title.modulate = Color(0.5, 0.7, 1.0)
 	status_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vbox.add_child(status_title)
 	
 	status_label = Label.new()
-	status_label.text = "Bekleniyor...\nHaritadan bir birim seçin."
+	status_label.text = "MSG_WAITING_SELECTION"
 	status_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vbox.add_child(status_label)
 	
 	vbox.add_child(HSeparator.new())
 	
 	var log_title = Label.new()
-	log_title.text = "--- TAKTİKSEL KAYIT ---"
+	log_title.text = "TITLE_TAC_LOG"
 	log_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	log_title.modulate = Color(0.5, 0.7, 1.0)
 	log_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -201,13 +201,13 @@ func _setup_ui():
 	r_margin.add_child(r_vbox)
 	
 	var inv_title = Label.new()
-	inv_title.text = "-- BİRLİK ENVANTERİ --"
+	inv_title.text = "TITLE_UNIT_INV"
 	inv_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	inv_title.modulate = Color(1.0, 0.7, 0.5)
 	r_vbox.add_child(inv_title)
 	
 	var inv_desc = Label.new()
-	inv_desc.text = "Birliğe tıkla ve cephendeki\n(kendi yarı alanındaki) boş alana yerleştir."
+	inv_desc.text = "DESC_UNIT_INV"
 	inv_desc.add_theme_font_size_override("font_size", 14)
 	r_vbox.add_child(inv_desc)
 	
@@ -215,17 +215,17 @@ func _setup_ui():
 	
 	# Envanter Butonları
 	var types = [
-		{"type": Unit.UnitType.INFANTRY, "name": "Piyade"},
-		{"type": Unit.UnitType.CAVALRY, "name": "Süvari"},
-		{"type": Unit.UnitType.FOOT_ARTILLERY, "name": "Yaya Topçu"},
-		{"type": Unit.UnitType.HORSE_ARTILLERY, "name": "Atlı Topçu"},
-		{"type": Unit.UnitType.FOOT_RELAY, "name": "Yaya Rölesi"},
-		{"type": Unit.UnitType.HORSE_RELAY, "name": "Atlı Rölesi"}
+		{"type": Unit.UnitType.INFANTRY, "name": "UNIT_INFANTRY"},
+		{"type": Unit.UnitType.CAVALRY, "name": "UNIT_CAVALRY"},
+		{"type": Unit.UnitType.FOOT_ARTILLERY, "name": "UNIT_FOOT_ARTILLERY"},
+		{"type": Unit.UnitType.HORSE_ARTILLERY, "name": "UNIT_HORSE_ARTILLERY"},
+		{"type": Unit.UnitType.FOOT_RELAY, "name": "UNIT_FOOT_RELAY"},
+		{"type": Unit.UnitType.HORSE_RELAY, "name": "UNIT_HORSE_RELAY"}
 	]
 	
 	for t in types:
 		var btn = Button.new()
-		btn.text = "%s (0)" % t.name
+		btn.text = tr("BTN_UNIT_DEPLOY") % [tr(t.name), 0]
 		btn.add_theme_font_size_override("font_size", 16)
 		btn.custom_minimum_size = Vector2(0, 40)
 		btn.pressed.connect(func(): _select_inventory_type(t.type))
@@ -235,7 +235,7 @@ func _setup_ui():
 	r_vbox.add_child(HSeparator.new())
 	
 	finish_deployment_btn = Button.new()
-	finish_deployment_btn.text = "YERLEŞİMİ BİTİR"
+	finish_deployment_btn.text = "BTN_FINISH_DEP"
 	finish_deployment_btn.add_theme_font_size_override("font_size", 20)
 	finish_deployment_btn.custom_minimum_size = Vector2(0, 60)
 	finish_deployment_btn.disabled = true
@@ -302,11 +302,11 @@ func _start_deployment(faction: int):
 	
 	if faction == Unit.Faction.NORTH:
 		current_state = GameState.DEPLOYMENT_NORTH
-		_log("KUZEY DİZİLİMİ BAŞLADI (A-J satırları aralığı).")
+		_log(tr("LOG_DEP_NORTH_START"))
 		grid_visualizer.draw_units(units, Unit.Faction.NORTH) # Sadece Kuzey görünür
 	else:
 		current_state = GameState.DEPLOYMENT_SOUTH
-		_log("GÜNEY DİZİLİMİ BAŞLADI (K-T satırları aralığı).")
+		_log(tr("LOG_DEP_SOUTH_START"))
 		grid_visualizer.draw_units(units, Unit.Faction.SOUTH) # Sadece Güney görünür
 		
 	_update_turn_ui()
@@ -316,15 +316,15 @@ func _update_inventory_ui():
 	for type in inventory_buttons.keys():
 		var count = current_inventory[type]
 		var btn = inventory_buttons[type]
-		var type_name = "Piyade"
+		var type_name = "UNIT_INFANTRY"
 		match type:
-			Unit.UnitType.CAVALRY: type_name = "Süvari"
-			Unit.UnitType.FOOT_ARTILLERY: type_name = "Yaya Topçu"
-			Unit.UnitType.HORSE_ARTILLERY: type_name = "Atlı Topçu"
-			Unit.UnitType.FOOT_RELAY: type_name = "Yaya Röle"
-			Unit.UnitType.HORSE_RELAY: type_name = "Atlı Röle"
+			Unit.UnitType.CAVALRY: type_name = "UNIT_CAVALRY"
+			Unit.UnitType.FOOT_ARTILLERY: type_name = "UNIT_FOOT_ARTILLERY"
+			Unit.UnitType.HORSE_ARTILLERY: type_name = "UNIT_HORSE_ARTILLERY"
+			Unit.UnitType.FOOT_RELAY: type_name = "UNIT_FOOT_RELAY_SHORT"
+			Unit.UnitType.HORSE_RELAY: type_name = "UNIT_HORSE_RELAY_SHORT"
 			
-		btn.text = "%s (%d)" % [type_name, count]
+		btn.text = tr("BTN_UNIT_DEPLOY") % [tr(type_name), count]
 		
 		if count > 0:
 			btn.disabled = false
@@ -354,8 +354,8 @@ func _on_finish_deployment_pressed():
 	is_my_deployment_ready = true
 	right_panel.visible = false
 	
-	status_label.text = "Karşı tarafın dizilimi bitirmesi bekleniyor..."
-	_log("Dizilimin tamamlandı. İstihbarat ağının (karşı oyuncunun) onayı bekleniyor...")
+	status_label.text = "MSG_WAITING_OPPONENT"
+	_log(tr("LOG_DEPLOYMENT_FINISH"))
 	
 	var my_data = []
 	for u in units:
@@ -369,7 +369,7 @@ func _on_finish_deployment_pressed():
 func sync_opponent_ready(data: Array):
 	opponent_units_data = data
 	is_opponent_ready = true
-	_log("Düşman dizilimini tamamladı!")
+	_log(tr("LOG_ENEMY_READY"))
 	_check_both_ready()
 
 func _check_both_ready():
@@ -391,9 +391,8 @@ func _start_game():
 	current_turn = Unit.Faction.SOUTH
 	moves_left = 5
 	
-	_log("===============================")
-	_log("SAVAŞ BAŞLADI!")
-	_log("Oyun Kurucusu (GÜNEY) Başlıyor!")
+	_log(tr("LOG_BATTLE_STARTED"))
+	_log(tr("LOG_HOST_STARTS"))
 	
 	CommunicationManager.update_communication(board, units)
 	grid_visualizer.draw_units(units) # Artık tüm birlikler görünür
@@ -409,16 +408,16 @@ func _log(msg: String):
 		log_label.text += msg + "\n"
 
 func _update_turn_ui():
-	var faction_str = "KUZEY (BAKIR)" if current_turn == Unit.Faction.NORTH else "GÜNEY (PİRİNÇ)"
+	var faction_str = tr("FACTION_NORTH") if current_turn == Unit.Faction.NORTH else tr("FACTION_SOUTH")
 	var color_hex = "#D96C3C" if current_turn == Unit.Faction.NORTH else "#D4AF37"
 	
 	if current_state == GameState.DEPLOYMENT_NORTH:
-		turn_label.text = "[center][color=#D96C3C][b]KUZEY DİZİLİMİ[/b][/color]\nBirliklerinizi A-J satırları arasına yerleştirin[/center]"
+		turn_label.text = tr("MSG_DEP_NORTH")
 	elif current_state == GameState.DEPLOYMENT_SOUTH:
-		turn_label.text = "[center][color=#D4AF37][b]GÜNEY DİZİLİMİ[/b][/color]\nBirliklerinizi K-T satırları arasına yerleştirin[/center]"
+		turn_label.text = tr("MSG_DEP_SOUTH")
 	else:
 		if turn_label:
-			turn_label.text = "[center]SIRA: [color=%s][b]%s[/b][/color]\nKalan Hamle: [b]%d / 5[/b][/center]" % [color_hex, faction_str, moves_left]
+			turn_label.text = tr("MSG_TURN_INFO") % [color_hex, faction_str, moves_left]
 
 func _input(event):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
@@ -461,12 +460,12 @@ func _process_grid_click(x: int, y: int):
 		
 		# Kendi bölgesi mi kontrol et (Kuzey Y=0..9 (A-J), Güney Y=10..19 (K-T))
 		if (is_north and y >= 10) or (not is_north and y < 10):
-			_log("Sadece kendi cephene (A-J veya K-T) yerleşim yapabilirsin!")
+			_log(tr("MSG_ERR_OWN_TERRITORY"))
 			return
 			
 		var terrain = board.get_terrain(x, y)
 		if terrain == Board.Terrain.MOUNTAIN:
-			_log("Dağların üzerine birlik yerleştirilemez!")
+			_log(tr("MSG_ERR_MOUNTAIN"))
 			return
 			
 		# Envanterden seçilen birliği haritaya indir
@@ -512,23 +511,23 @@ func _process_grid_click(x: int, y: int):
 
 func _select_unit(unit: Unit):
 	if not unit.is_in_communication and unit.type != Unit.UnitType.FOOT_RELAY and unit.type != Unit.UnitType.HORSE_RELAY:
-		_log("⚠️ [HATA] Bu birim felç durumda! İletişim ağında değil.")
-		status_label.text = "BİRİM FELÇ DURUMDA\nHareket Edemez!"
+		_log(tr("MSG_ERR_PARALYZED"))
+		status_label.text = "MSG_UNIT_PARALYZED"
 		return
 		
 	selected_unit = unit
 	var valid_moves = _get_valid_moves(selected_unit)
 	
-	var type_name = "Piyade"
-	if unit.type == Unit.UnitType.CAVALRY: type_name = "Süvari"
-	elif unit.type == Unit.UnitType.FOOT_ARTILLERY: type_name = "Yaya Topçu"
-	elif unit.type == Unit.UnitType.HORSE_ARTILLERY: type_name = "Atlı Topçu"
-	elif unit.type == Unit.UnitType.FOOT_RELAY or unit.type == Unit.UnitType.HORSE_RELAY: type_name = "İletişim Rölesi"
+	var type_name = "UNIT_INFANTRY"
+	if unit.type == Unit.UnitType.CAVALRY: type_name = "UNIT_CAVALRY"
+	elif unit.type == Unit.UnitType.FOOT_ARTILLERY: type_name = "UNIT_FOOT_ARTILLERY"
+	elif unit.type == Unit.UnitType.HORSE_ARTILLERY: type_name = "UNIT_HORSE_ARTILLERY"
+	elif unit.type == Unit.UnitType.FOOT_RELAY or unit.type == Unit.UnitType.HORSE_RELAY: type_name = "UNIT_FOOT_RELAY_SHORT"
 	
 	var current_terrain = board.get_terrain(int(unit.grid_pos.x), int(unit.grid_pos.y))
 	var def_power = unit.get_defense_in_terrain(current_terrain)
 	
-	status_label.text = "Sınıf: %s\nGüç (Sal/Sav): %d / %d\nMenzil: %d | Har: %d" % [type_name, unit.base_attack, def_power, unit.attack_range, unit.max_movement]
+	status_label.text = tr("MSG_UNIT_STATS") % [tr(type_name), unit.base_attack, def_power, unit.attack_range, unit.max_movement]
 	
 	grid_visualizer.highlight_unit(selected_unit)
 	grid_visualizer.highlight_valid_moves(valid_moves)
@@ -536,7 +535,7 @@ func _select_unit(unit: Unit):
 func _clear_selection():
 	selected_unit = null
 	grid_visualizer.clear_highlights()
-	status_label.text = "Bekleniyor...\nHaritadan bir birim seçin."
+	status_label.text = "MSG_WAITING_SELECTION"
 
 func _get_valid_moves(unit: Unit) -> Array:
 	if not unit.is_in_communication and unit.type != Unit.UnitType.FOOT_RELAY and unit.type != Unit.UnitType.HORSE_RELAY:
@@ -573,15 +572,15 @@ func sync_move(from_x: float, from_y: float, to_x: float, to_y: float):
 	var unit = _get_unit_at(from_x, from_y)
 	if unit == null: return
 	
-	_log("> Hareket: " + str(unit.grid_pos) + " -> " + str(Vector2(to_x, to_y)))
+	_log(tr("LOG_MOVE") % [str(unit.grid_pos), str(Vector2(to_x, to_y))])
 	unit.grid_pos = Vector2(to_x, to_y)
 	
 	var terrain = board.get_terrain(int(to_x), int(to_y))
 	if terrain == Board.Terrain.ARSENAL_NORTH and unit.faction == Unit.Faction.SOUTH:
-		_log("   ⚠️ KUZEY CEPHANELİĞİ İŞGAL EDİLİP YIKILDI!")
+		_log(tr("LOG_ARSENAL_NORTH_OCC"))
 		board.set_terrain(int(to_x), int(to_y), Board.Terrain.PLAIN)
 	elif terrain == Board.Terrain.ARSENAL_SOUTH and unit.faction == Unit.Faction.NORTH:
-		_log("   ⚠️ GÜNEY CEPHANELİĞİ İŞGAL EDİLİP YIKILDI!")
+		_log(tr("LOG_ARSENAL_SOUTH_OCC"))
 		board.set_terrain(int(to_x), int(to_y), Board.Terrain.PLAIN)
 		
 	_end_action()
@@ -591,26 +590,26 @@ func sync_combat(attacker_x: float, attacker_y: float, defender_x: float, defend
 	var attacker = _get_unit_at(attacker_x, attacker_y)
 	var defender = _get_unit_at(defender_x, defender_y)
 	if attacker == null or defender == null: return
-	_log("> ⚔️ SAVAŞ! Hedef: " + str(defender.grid_pos))
+	_log(tr("LOG_COMBAT_TARGET") % str(defender.grid_pos))
 	var result = CombatManager.resolve_combat(board, units, defender.grid_pos, attacker)
 	
 	match result:
 		CombatManager.CombatResult.RESISTED: 
-			_log("   🛡️ SONUÇ: DİRENME (Püskürtüldü)")
+			_log(tr("LOG_RESULT_RESISTED"))
 		CombatManager.CombatResult.FORCED_RETREAT: 
-			_log("   🔙 SONUÇ: ÇEKİLME (Geri itildi)") 
+			_log(tr("LOG_RESULT_RETREAT")) 
 		CombatManager.CombatResult.DESTROYED: 
-			_log("   💥 SONUÇ: YOK OLMA (Düşman imha edildi!)")
+			_log(tr("LOG_RESULT_DESTROYED"))
 			units.erase(defender)
 			attacker.grid_pos = defender.grid_pos 
 			
 			var terrain = board.get_terrain(int(defender.grid_pos.x), int(defender.grid_pos.y))
 			if terrain == Board.Terrain.ARSENAL_NORTH and attacker.faction == Unit.Faction.SOUTH:
 				board.set_terrain(int(defender.grid_pos.x), int(defender.grid_pos.y), Board.Terrain.PLAIN)
-				_log("   ⚠️ KUZEY CEPHANELİĞİ YIKILDI!")
+				_log(tr("LOG_ARSENAL_NORTH_DEST"))
 			elif terrain == Board.Terrain.ARSENAL_SOUTH and attacker.faction == Unit.Faction.NORTH:
 				board.set_terrain(int(defender.grid_pos.x), int(defender.grid_pos.y), Board.Terrain.PLAIN)
-				_log("   ⚠️ GÜNEY CEPHANELİĞİ YIKILDI!")
+				_log(tr("LOG_ARSENAL_SOUTH_DEST"))
 	
 	_end_action()
 
@@ -628,10 +627,10 @@ func _end_action():
 func _switch_turn():
 	if current_turn == Unit.Faction.NORTH:
 		current_turn = Unit.Faction.SOUTH
-		_log("----------------------------------\n>>> SIRA GÜNEY'E GEÇTİ <<<")
+		_log(tr("LOG_TURN_SWITCH") % tr("FACTION_NAME_SOUTH"))
 	else:
 		current_turn = Unit.Faction.NORTH
-		_log("----------------------------------\n>>> SIRA KUZEY'E GEÇTİ <<<")
+		_log(tr("LOG_TURN_SWITCH") % tr("FACTION_NAME_NORTH"))
 	
 	moves_left = 5
 	_update_turn_ui()

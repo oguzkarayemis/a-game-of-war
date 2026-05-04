@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v0.1.1-alpha] - 2026-05-04
+
+### Added
+- **Multilingual Support (Localization):** Integrated Godot's built-in CSV translation system (`localization.csv`). All static UI texts, dynamic messages, and combat logs are now fully bilingual (English/Turkish). Added a dynamic language switch dropdown to the Lobby screen.
+
+### Fixed
+- **Fully Deterministic Combat (RNG Removed):** (Jules' contribution) Completely removed the `1D6` dice rolling mechanic from the combat system to strictly adhere to Guy Debord's original vision. Combat is now 100% deterministic based on power ratios, perfectly resolving P2P desync issues.
+- **Static Turn Order:** (Jules' contribution) Removed the coin toss for turn order. The Host (South) now deterministically takes the first turn, fixing initial deployment desynchronization.
+
 ## [v0.1.0-alpha] - 2026-05-03
 
 ### Added
