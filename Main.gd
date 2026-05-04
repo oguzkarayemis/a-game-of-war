@@ -387,13 +387,13 @@ func _start_game():
 	current_state = GameState.PLAYING
 	right_panel.visible = false
 	
-	# Guy Debord'un Kura Kuralı
-	current_turn = Unit.Faction.NORTH if randf() > 0.5 else Unit.Faction.SOUTH
+	# İlk hamleyi Host (GÜNEY) yapar
+	current_turn = Unit.Faction.SOUTH
 	moves_left = 5
 	
 	_log("===============================")
 	_log("SAVAŞ BAŞLADI!")
-	_log("Yazı-tura atıldı: " + ("KUZEY Başlıyor!" if current_turn == Unit.Faction.NORTH else "GÜNEY Başlıyor!"))
+	_log("Oyun Kurucusu (GÜNEY) Başlıyor!")
 	
 	CommunicationManager.update_communication(board, units)
 	grid_visualizer.draw_units(units) # Artık tüm birlikler görünür

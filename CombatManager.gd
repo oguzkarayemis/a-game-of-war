@@ -27,19 +27,14 @@ static func resolve_combat(board: Board, units: Array, defender_pos: Vector2, at
 		def_power = int(def_power / 2.0)
 		if def_power < 1: def_power = 1
 		
-	# Güç Oranı
+	# Güç Oranı (Tamamen Deterministik)
 	var ratio = float(atk_power) / float(def_power)
-	var roll = (randi() % 6) + 1 # 1D6 Atış
 	
 	if ratio >= 2.0: # 2'ye 1 veya daha iyi oran
-		if roll >= 2: return CombatResult.DESTROYED
-		else: return CombatResult.FORCED_RETREAT
+		return CombatResult.DESTROYED
 	elif ratio >= 1.0: # Birebir veya daha iyi
-		if roll >= 4: return CombatResult.DESTROYED
-		elif roll >= 2: return CombatResult.FORCED_RETREAT
-		else: return CombatResult.RESISTED
+		return CombatResult.FORCED_RETREAT
 	else: # Dezavantajlı oran (1'den küçük)
-		if roll == 6: return CombatResult.FORCED_RETREAT
 		return CombatResult.RESISTED
 
 static func _get_unit_at(units: Array, x: float, y: float) -> Unit:
