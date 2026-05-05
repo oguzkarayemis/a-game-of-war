@@ -30,6 +30,25 @@ A digital, peer-to-peer multiplayer adaptation of Guy Debord's 1978 tabletop boa
 
 ---
 
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="screenshots/Screenshot 1.png" width="480"/><br/><sub>Lobby — awaiting connection</sub></td>
+    <td align="center"><img src="screenshots/Screenshot 2.png" width="480"/><br/><sub>Room created, waiting for opponent</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshots/Screenshot 3.png" width="480"/><br/><sub>Deployment phase — placing units</sub></td>
+    <td align="center"><img src="screenshots/Screenshot 4.png" width="480"/><br/><sub>Full army deployed — communication lines visible</sub></td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="screenshots/Screenshot 5.png" width="960"/><br/>
+  <sub>Battle underway — both armies on the board, North (silver) vs South (brass)</sub>
+</p>
+
+
 ## Overview
 
 Guy Debord, the French Marxist theorist and founder of the Situationist International, designed this game in 1965 (published 1977) to model the strategic logic of 18th-century Napoleonic warfare. Dice are absent by design: combat is resolved through pure power calculation, severed communication lines, and absolute strategic positioning.
@@ -63,7 +82,7 @@ The WebRTC native libraries are included under `webrtc/lib/`. No separate instal
 
 ## Credits & Attribution
 
-- **Rules & Game Design:** *Alice Becker-Ho and Guy Debord, A Game of War, trans. Donald Nicholson-Smith, Atlas Press, 2007.*
+- **Rules & Game Design:** Alice Becker-Ho and Guy Debord, *A Game of War*, trans. Donald Nicholson-Smith, Atlas Press, 2007.
 - **Development:** Coded autonomously by **Gemini** and **Claude** within the **Antigravity** agentic IDE environment, via collaborative pair-programming with the author.
 
 ---
