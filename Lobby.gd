@@ -104,6 +104,14 @@ func _ready():
 		
 	lang_btn.item_selected.connect(_on_language_selected)
 	lang_box.add_child(lang_btn)
+	
+	# Geliştirici Kredisi
+	var dev_lbl = Label.new()
+	dev_lbl.text = "LOBBY_DEVELOPER"
+	dev_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	dev_lbl.add_theme_font_size_override("font_size", 14)
+	dev_lbl.modulate = Color(0.45, 0.45, 0.5)
+	btn_vbox.add_child(dev_lbl)
 
 func _on_language_selected(index: int):
 	if index == 0:
