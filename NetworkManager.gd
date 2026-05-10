@@ -12,6 +12,7 @@ signal opponent_disconnected
 signal room_code_generated(code: String)
 
 var is_host := false
+var is_solo_mode := false
 var is_connecting := false
 var is_connected_to_signaling := false
 var my_room_code := ""

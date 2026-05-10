@@ -5,6 +5,36 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v0.1.5-alpha] - 2026-05-10
+
+### Added
+- **End-of-Turn Automatic Combat:** Combat is no longer triggered manually. After a player completes their 5 moves (or clicks "End Turn"), all engagements are resolved simultaneously. Attack power is summed from ALL friendly units in range of each enemy target (multi-unit combined assault).
+- **Difference-Based Combat Formula:** Replaced the ratio-based system with Guy Debord's canonical rules: `Attack ≤ Defense` → Resist, `Attack = Defense + 1` → Forced Retreat, `Attack ≥ Defense + 2` → Destroyed.
+- **Forced Retreat Mechanic:** Defenders forced to retreat move one square away from the attacker centroid. If all 8 surrounding squares are blocked (mountains, board edge, or ANY unit — friendly or enemy), the unit is destroyed.
+- **Victory Conditions:** The game now ends when both of a faction's Arsenals are captured or destroyed. A victory overlay announces the winner.
+- **Line of Sight (Bresenham):** Attack range now checks for mountain obstructions using the Bresenham line algorithm. Mountains between attacker and target block fire.
+- **End Turn Button:** Players can voluntarily end their turn before using all 5 moves, triggering combat resolution immediately.
+- **Enemy Info Display:** Clicking on an enemy unit now shows its stats (class, attack, defense, range, movement) in the status panel.
+- **Lobby Solo Mode:** Added a "Solo Test" button in the lobby screen to test the game without a network peer. The player manually deploys the South army, while the North army is deployed randomly for local testing.
+- **Custom Boot Splash:** Replaced the generic Godot logo with a custom dark-themed boot splash image.
+
+### Fixed
+- **Move Highlight Bug:** Fixed an issue where the valid move and unit selection highlight meshes were clipping inside the 0.2 unit high obsidian floor by properly adjusting their Y axis position.
+
+### Changed
+- **Movement Rules:** Units can no longer move onto enemy-occupied squares. Units can pass through friendly-occupied squares but cannot stop on them.
+- **Turn Enforcement:** Players can now only act during their own turn. Clicking during the opponent's turn is ignored.
+
+## [v0.1.4-alpha] - 2026-05-10
+
+### Added
+- **French Localization (Français):** Full French translation added to `localization.csv` by an anonymous contributor. French language option now available in the Lobby language selector.
+- **Trilingual README:** `README.md` restructured into three language sections (English, Français, Türkçe) with anchor-based navigation at the top.
+
+### Changed
+- **`project.godot`:** Registered `localization.fr.translation` in the locale configuration.
+- **`Lobby.gd`:** Added "Français" to the language dropdown; auto-selects French if the OS locale starts with `fr`.
+
 ## [v0.1.3-alpha] - 2026-05-08
 
 ### Changed

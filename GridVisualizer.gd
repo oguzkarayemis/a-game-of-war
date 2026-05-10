@@ -376,7 +376,7 @@ func highlight_unit(unit: Unit):
 	
 	highlight.mesh = mesh
 	highlight.material_override = mat
-	highlight.position = Vector3(pos_x, base_y + 0.05, pos_z)
+	highlight.position = Vector3(pos_x, base_y + 0.22, pos_z)
 	highlights_node.add_child(highlight)
 
 func highlight_valid_moves(moves: Array):
@@ -400,7 +400,7 @@ func highlight_valid_moves(moves: Array):
 		
 		highlight.mesh = mesh
 		highlight.material_override = mat
-		highlight.position = Vector3(pos_x, base_y + 0.05, pos_z)
+		highlight.position = Vector3(pos_x, base_y + 0.22, pos_z)
 		highlights_node.add_child(highlight)
 
 func clear_highlights():

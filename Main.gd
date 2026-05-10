@@ -46,7 +46,9 @@ var right_panel: PanelContainer
 var inventory_buttons: Dictionary = {}
 var finish_deployment_btn: Button
 
-# Geçiş (Savaş Sisi) ekranı iptal edildiği için silinmişti
+# Oyun Kontrol
+var end_turn_btn: Button
+var game_over: bool = false
 
 const DEBUG_SHOWCASE = false # Sorun tamamen çözüldü, normal oyuna dönüyoruz
 
@@ -69,6 +71,8 @@ func _ready():
 	
 	if DEBUG_SHOWCASE:
 		_spawn_showcase()
+	elif NetworkManager.is_solo_mode:
+		_start_solo_game()
 	else:
 		_start_deployment(my_faction)
 
@@ -127,6 +131,18 @@ func _setup_ui():
 	turn_label.add_theme_font_size_override("normal_font_size", 20)
 	turn_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vbox.add_child(turn_label)
+	
+	# Turu Bitir Butonu
+	end_turn_btn = Button.new()
+	end_turn_btn.text = "BTN_END_TURN"
+	end_turn_btn.add_theme_font_size_override("font_size", 22)
+	end_turn_btn.custom_minimum_size = Vector2(0, 50)
+	var end_turn_style = StyleBoxFlat.new()
+	end_turn_style.bg_color = Color(0.6, 0.15, 0.15)
+	end_turn_btn.add_theme_stylebox_override("normal", end_turn_style)
+	end_turn_btn.pressed.connect(_on_end_turn_pressed)
+	end_turn_btn.visible = false
+	vbox.add_child(end_turn_btn)
 	
 	vbox.add_child(HSeparator.new())
 	
@@ -362,7 +378,9 @@ func _on_finish_deployment_pressed():
 		if u.faction == my_faction:
 			my_data.append({"type": u.type, "x": u.grid_pos.x, "y": u.grid_pos.y})
 			
-	rpc("sync_opponent_ready", my_data)
+	if not NetworkManager.is_solo_mode:
+		rpc("sync_opponent_ready", my_data)
+		
 	_check_both_ready()
 
 @rpc("any_peer", "call_remote")
@@ -398,6 +416,38 @@ func _start_game():
 	grid_visualizer.draw_units(units) # Artık tüm birlikler görünür
 	_update_turn_ui()
 
+# Solo Test Modu: Kuzey (Yapay/Rastgele Rakip) Dizilimi
+func _start_solo_game():
+	my_faction = Unit.Faction.SOUTH
+
+	# Kuzey Ordusu (Bakır) — A-J satırları (y=0..9) - RASTGELE DAĞILIM
+	var north_counts = {
+		Unit.UnitType.INFANTRY: 9,
+		Unit.UnitType.CAVALRY: 4,
+		Unit.UnitType.FOOT_ARTILLERY: 1,
+		Unit.UnitType.HORSE_ARTILLERY: 1,
+		Unit.UnitType.FOOT_RELAY: 1,
+		Unit.UnitType.HORSE_RELAY: 1
+	}
+	
+	var used_positions = []
+	opponent_units_data = []
+	for type in north_counts.keys():
+		var count = north_counts[type]
+		var placed = 0
+		while placed < count:
+			var rx = randi() % Board.WIDTH
+			var ry = randi() % 10 # 0 ile 9 arası (Kuzey bölgesi)
+			var pos_str = str(rx) + "," + str(ry)
+			
+			if not used_positions.has(pos_str) and board.get_terrain(rx, ry) != Board.Terrain.MOUNTAIN:
+				used_positions.append(pos_str)
+				opponent_units_data.append({"type": type, "x": rx, "y": ry})
+				placed += 1
+
+	is_opponent_ready = true
+	_start_deployment(my_faction)
+
 
 # ==============================================================
 # SİSTEM FONKSİYONLARI VE ETKİLEŞİM
@@ -413,11 +463,15 @@ func _update_turn_ui():
 	
 	if current_state == GameState.DEPLOYMENT_NORTH:
 		turn_label.text = tr("MSG_DEP_NORTH")
+		end_turn_btn.visible = false
 	elif current_state == GameState.DEPLOYMENT_SOUTH:
 		turn_label.text = tr("MSG_DEP_SOUTH")
+		end_turn_btn.visible = false
 	else:
 		if turn_label:
 			turn_label.text = tr("MSG_TURN_INFO") % [color_hex, faction_str, moves_left]
+		# Turu Bitir butonu sadece kendi turumuzda görünür
+		end_turn_btn.visible = (current_state == GameState.PLAYING and current_turn == my_faction and not game_over)
 
 func _input(event):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
@@ -483,15 +537,24 @@ func _process_grid_click(x: int, y: int):
 		return
 		
 	# OYUN AŞAMASI TIKLAMALARI
-	if current_state != GameState.PLAYING:
+	if current_state != GameState.PLAYING or game_over:
 		return
-		
+	
+	# Sadece kendi turumuzda hamle yapabiliriz
+	if current_turn != my_faction:
+		return
+	
 	if selected_unit == null:
-		if clicked_unit != null and clicked_unit.faction == my_faction:
-			_select_unit(clicked_unit)
+		if clicked_unit != null:
+			if clicked_unit.faction == my_faction:
+				_select_unit(clicked_unit)
+			else:
+				_show_enemy_info(clicked_unit)
 	else:
 		if clicked_unit != null and clicked_unit.faction == my_faction:
 			_select_unit(clicked_unit)
+		elif clicked_unit != null and clicked_unit.faction != my_faction:
+			_show_enemy_info(clicked_unit)
 		else:
 			var target_pos = Vector2(x, y)
 			var valid_moves = _get_valid_moves(selected_unit)
@@ -503,8 +566,8 @@ func _process_grid_click(x: int, y: int):
 					break
 			
 			if is_valid:
-				if clicked_unit != null and clicked_unit.faction != current_turn:
-					rpc("sync_combat", selected_unit.grid_pos.x, selected_unit.grid_pos.y, clicked_unit.grid_pos.x, clicked_unit.grid_pos.y)
+				if NetworkManager.is_solo_mode:
+					sync_move(selected_unit.grid_pos.x, selected_unit.grid_pos.y, x, y)
 				else:
 					rpc("sync_move", selected_unit.grid_pos.x, selected_unit.grid_pos.y, x, y)
 			else:
@@ -561,69 +624,228 @@ func _get_valid_moves(unit: Unit) -> Array:
 						var terrain = board.get_terrain(int(next_pos.x), int(next_pos.y))
 						if terrain != Board.Terrain.MOUNTAIN:
 							visited[key] = true
-							queue.append({"pos": next_pos, "steps": current.steps + 1})
-							
 							var occupant = _get_unit_at(next_pos.x, next_pos.y)
-							if occupant == null or occupant.faction != unit.faction:
+							if occupant == null:
 								valid_moves.append(next_pos)
+								queue.append({"pos": next_pos, "steps": current.steps + 1})
+							elif occupant.faction == unit.faction:
+								# Dost birimden geçilebilir ama durulmaz
+								queue.append({"pos": next_pos, "steps": current.steps + 1})
+							# Düşman birimi → ne geçilebilir ne durulabilir
 	return valid_moves
 
 @rpc("any_peer", "call_local")
 func sync_move(from_x: float, from_y: float, to_x: float, to_y: float):
 	var unit = _get_unit_at(from_x, from_y)
 	if unit == null: return
-	
+
 	_log(tr("LOG_MOVE") % [str(unit.grid_pos), str(Vector2(to_x, to_y))])
 	unit.grid_pos = Vector2(to_x, to_y)
-	
+
+	# Cephanelik işgali kontrolü
 	var terrain = board.get_terrain(int(to_x), int(to_y))
 	if terrain == Board.Terrain.ARSENAL_NORTH and unit.faction == Unit.Faction.SOUTH:
 		_log(tr("LOG_ARSENAL_NORTH_OCC"))
 		board.set_terrain(int(to_x), int(to_y), Board.Terrain.PLAIN)
+		if _check_victory():
+			CommunicationManager.update_communication(board, units)
+			grid_visualizer.draw_units(units)
+			return
 	elif terrain == Board.Terrain.ARSENAL_SOUTH and unit.faction == Unit.Faction.NORTH:
 		_log(tr("LOG_ARSENAL_SOUTH_OCC"))
 		board.set_terrain(int(to_x), int(to_y), Board.Terrain.PLAIN)
-		
-	_end_action()
+		if _check_victory():
+			CommunicationManager.update_communication(board, units)
+			grid_visualizer.draw_units(units)
+			return
 
-@rpc("any_peer", "call_local")
-func sync_combat(attacker_x: float, attacker_y: float, defender_x: float, defender_y: float):
-	var attacker = _get_unit_at(attacker_x, attacker_y)
-	var defender = _get_unit_at(defender_x, defender_y)
-	if attacker == null or defender == null: return
-	_log(tr("LOG_COMBAT_TARGET") % str(defender.grid_pos))
-	var result = CombatManager.resolve_combat(board, units, defender.grid_pos, attacker)
-	
-	match result:
-		CombatManager.CombatResult.RESISTED: 
-			_log(tr("LOG_RESULT_RESISTED"))
-		CombatManager.CombatResult.FORCED_RETREAT: 
-			_log(tr("LOG_RESULT_RETREAT")) 
-		CombatManager.CombatResult.DESTROYED: 
-			_log(tr("LOG_RESULT_DESTROYED"))
-			units.erase(defender)
-			attacker.grid_pos = defender.grid_pos 
-			
-			var terrain = board.get_terrain(int(defender.grid_pos.x), int(defender.grid_pos.y))
-			if terrain == Board.Terrain.ARSENAL_NORTH and attacker.faction == Unit.Faction.SOUTH:
-				board.set_terrain(int(defender.grid_pos.x), int(defender.grid_pos.y), Board.Terrain.PLAIN)
-				_log(tr("LOG_ARSENAL_NORTH_DEST"))
-			elif terrain == Board.Terrain.ARSENAL_SOUTH and attacker.faction == Unit.Faction.NORTH:
-				board.set_terrain(int(defender.grid_pos.x), int(defender.grid_pos.y), Board.Terrain.PLAIN)
-				_log(tr("LOG_ARSENAL_SOUTH_DEST"))
-	
 	_end_action()
 
 func _end_action():
 	moves_left -= 1
 	_clear_selection()
-	
+
 	CommunicationManager.update_communication(board, units)
-	grid_visualizer.draw_units(units) 
+	grid_visualizer.draw_units(units)
 	_update_turn_ui()
-	
+
 	if moves_left <= 0:
-		_switch_turn()
+		_end_turn_phase()
+
+# ==============================
+# TURU BİTİR BUTONU
+# ==============================
+func _on_end_turn_pressed():
+	if current_turn != my_faction or game_over:
+		return
+	if NetworkManager.is_solo_mode:
+		sync_end_turn()
+	else:
+		rpc("sync_end_turn")
+
+@rpc("any_peer", "call_local")
+func sync_end_turn():
+	_end_turn_phase()
+
+# ==============================
+# TUR SONU SAVAŞ AŞAMASI
+# ==============================
+func _end_turn_phase():
+	if game_over:
+		return
+
+	# 1. Otomatik savaş hesaplaması
+	_resolve_end_of_turn_combat()
+
+	# 2. Zafer kontrolü (savaş sonrası)
+	if _check_victory():
+		return
+
+	# 3. Tur değişimi
+	_switch_turn()
+
+func _resolve_end_of_turn_combat():
+	_log(tr("LOG_AUTO_COMBAT_HEADER"))
+
+	var results = CombatManager.resolve_all_combats(board, units, current_turn)
+
+	if results.size() == 0:
+		_log(tr("LOG_NO_COMBAT"))
+		return
+
+	# Eşzamanlı çözüm: önce tüm sonuçları hesapla, sonra uygula
+	var units_to_remove = []
+	var retreats_to_apply = []
+
+	for combat in results:
+		var defender = combat.defender
+		var result = combat.result
+
+		_log(tr("LOG_ATTACK_SUMMARY") % [str(defender.grid_pos), combat.total_attack, combat.defense])
+
+		match result:
+			CombatManager.CombatResult.RESISTED:
+				_log(tr("LOG_RESULT_RESISTED"))
+			CombatManager.CombatResult.FORCED_RETREAT:
+				_log(tr("LOG_RESULT_RETREAT"))
+				retreats_to_apply.append({"defender": defender, "attackers": combat.attackers})
+			CombatManager.CombatResult.DESTROYED:
+				_log(tr("LOG_RESULT_DESTROYED"))
+				units_to_remove.append(defender)
+
+	# Yok edilen birimleri kaldır
+	for defender in units_to_remove:
+		# Cephanelik üzerindeyse cephanelik de düşer
+		var pos = defender.grid_pos
+		var terrain = board.get_terrain(int(pos.x), int(pos.y))
+		if terrain == Board.Terrain.ARSENAL_NORTH and current_turn == Unit.Faction.SOUTH:
+			board.set_terrain(int(pos.x), int(pos.y), Board.Terrain.PLAIN)
+			_log(tr("LOG_ARSENAL_NORTH_DEST"))
+		elif terrain == Board.Terrain.ARSENAL_SOUTH and current_turn == Unit.Faction.NORTH:
+			board.set_terrain(int(pos.x), int(pos.y), Board.Terrain.PLAIN)
+			_log(tr("LOG_ARSENAL_SOUTH_DEST"))
+		units.erase(defender)
+
+	# Zorunlu çekilmeleri uygula
+	for retreat in retreats_to_apply:
+		if units.has(retreat.defender):  # Henüz yok edilmediyse
+			_execute_forced_retreat(retreat.defender, retreat.attackers)
+
+	# Görsel güncelleme
+	CommunicationManager.update_communication(board, units)
+	grid_visualizer.draw_units(units)
+	_update_turn_ui()
+
+# ==============================
+# ZORUNLU ÇEKİLME (FORCED RETREAT)
+# ==============================
+func _execute_forced_retreat(defender: Unit, attackers: Array):
+	# Saldırganların ağırlık merkezini hesapla
+	var centroid = Vector2.ZERO
+	for atk in attackers:
+		centroid += atk.grid_pos
+	centroid /= float(attackers.size())
+
+	# Çekilme yönü: savunucudan saldırganların merkezine ters yön
+	var retreat_dir = (defender.grid_pos - centroid).normalized()
+
+	# 8 yönde en uygun boş kareyi ara (çekilme yönüne en yakın olandan başla)
+	var directions = [
+		Vector2(0,1), Vector2(1,0), Vector2(0,-1), Vector2(-1,0),
+		Vector2(1,1), Vector2(-1,-1), Vector2(1,-1), Vector2(-1,1)
+	]
+
+	# Yönleri çekilme vektörüne yakınlığına göre sırala (en iyi yön önce)
+	directions.sort_custom(func(a, b): return retreat_dir.dot(a) > retreat_dir.dot(b))
+
+	for dir in directions:
+		var target = defender.grid_pos + dir
+		# Tahta sınırları
+		if not board.is_valid_coord(int(target.x), int(target.y)):
+			continue
+		# Dağ kontrolü
+		if board.get_terrain(int(target.x), int(target.y)) == Board.Terrain.MOUNTAIN:
+			continue
+		# Herhangi bir birim var mı? (Dost VEYA düşman — tamamen boş olmalı)
+		if _get_unit_at(target.x, target.y) != null:
+			continue
+
+		# Geçerli çekilme karesi bulundu
+		_log(tr("LOG_RETREAT_TO") % [str(defender.grid_pos), str(target)])
+		defender.grid_pos = target
+		return
+
+	# Çekilecek yer yok — birim sıkışmış, yok edilir
+	_log(tr("LOG_RETREAT_BLOCKED"))
+	units.erase(defender)
+
+# ==============================
+# ZAFER KOŞULLARI
+# ==============================
+func _check_victory() -> bool:
+	var north_arsenals = 0
+	var south_arsenals = 0
+	for x in range(Board.WIDTH):
+		for y in range(Board.HEIGHT):
+			var t = board.get_terrain(x, y)
+			if t == Board.Terrain.ARSENAL_NORTH:
+				north_arsenals += 1
+			elif t == Board.Terrain.ARSENAL_SOUTH:
+				south_arsenals += 1
+
+	if north_arsenals == 0:
+		_show_victory(Unit.Faction.SOUTH)
+		return true
+	if south_arsenals == 0:
+		_show_victory(Unit.Faction.NORTH)
+		return true
+	return false
+
+func _show_victory(winner: int):
+	game_over = true
+	end_turn_btn.visible = false
+
+	var winner_name = tr("FACTION_NORTH") if winner == Unit.Faction.NORTH else tr("FACTION_SOUTH")
+	var color_hex = "#D96C3C" if winner == Unit.Faction.NORTH else "#D4AF37"
+
+	turn_label.text = tr("MSG_VICTORY") % [color_hex, winner_name]
+	status_label.text = tr("MSG_VICTORY_DESC")
+	_log(tr("MSG_VICTORY") % [color_hex, winner_name])
+
+# ==============================
+# DÜŞMAN BİLGİ GÖSTERİMİ
+# ==============================
+func _show_enemy_info(unit: Unit):
+	var type_name = "UNIT_INFANTRY"
+	if unit.type == Unit.UnitType.CAVALRY: type_name = "UNIT_CAVALRY"
+	elif unit.type == Unit.UnitType.FOOT_ARTILLERY: type_name = "UNIT_FOOT_ARTILLERY"
+	elif unit.type == Unit.UnitType.HORSE_ARTILLERY: type_name = "UNIT_HORSE_ARTILLERY"
+	elif unit.type == Unit.UnitType.FOOT_RELAY or unit.type == Unit.UnitType.HORSE_RELAY: type_name = "UNIT_FOOT_RELAY_SHORT"
+
+	var current_terrain = board.get_terrain(int(unit.grid_pos.x), int(unit.grid_pos.y))
+	var def_power = unit.get_defense_in_terrain(current_terrain)
+
+	status_label.text = "👁️ " + tr("MSG_UNIT_STATS") % [tr(type_name), unit.base_attack, def_power, unit.attack_range, unit.max_movement]
 
 func _switch_turn():
 	if current_turn == Unit.Faction.NORTH:
@@ -632,6 +854,10 @@ func _switch_turn():
 	else:
 		current_turn = Unit.Faction.NORTH
 		_log(tr("LOG_TURN_SWITCH") % tr("FACTION_NAME_NORTH"))
+	
+	# Solo modda her iki tarafı da kontrol ederiz
+	if NetworkManager.is_solo_mode:
+		my_faction = current_turn
 	
 	moves_left = 5
 	_update_turn_ui()

@@ -1,57 +1,66 @@
-keys,tr,en
-LOBBY_TITLE,"A GAME OF WAR","A GAME OF WAR"
-LOBBY_SUBTITLE,"P2P Taktiksel Savaş Ağı","P2P Tactical War Network"
-BTN_HOST,"ODA KUR (Kurucu / Güney)","CREATE ROOM (Host / South)"
-IP_PLACEHOLDER,"Rakibin verdiği Oda Kodunu girin (Örn: A7B2)","Enter Room Code from Host (e.g. A7B2)"
-BTN_JOIN,"KATIL (İstemci / Kuzey)","JOIN (Client / North)"
-MSG_WAITING,"Bekleniyor...","Waiting..."
-MSG_HOST_WAITING,"Oda kuruldu. Kodunuz: %s. Rakip bekleniyor...","Room created. Code: %s. Waiting for opponent..."
-MSG_CONNECTING,"Sinyal Sunucusuna Bağlanılıyor...","Connecting to Signaling Server..."
-MSG_CONNECTED,"BAĞLANTI BAŞARILI! Savaş alanına geçiliyor...","CONNECTION SUCCESSFUL! Entering battlefield..."
-MSG_CONN_FAILED,"BAĞLANTI BAŞARISIZ! Kodu veya bağlantıyı kontrol edin.","CONNECTION FAILED! Check the code or connection."
-BTN_REGEN_MAP,"🔄 Haritayı Yeniden Üret","🔄 Regenerate Map"
-TITLE_ACTIVE_SEL,"--- AKTİF SEÇİM ---","--- ACTIVE SELECTION ---"
-MSG_WAITING_SELECTION,"Bekleniyor...\nHaritadan bir birim seçin.","Waiting...\nSelect a unit from the map."
-TITLE_TAC_LOG,"--- TAKTİKSEL KAYIT ---","--- TACTICAL LOG ---"
-TITLE_UNIT_INV,"-- BİRLİK ENVANTERİ --","-- UNIT INVENTORY --"
-DESC_UNIT_INV,"Birliğe tıkla ve cephendeki\n(kendi yarı alanındaki) boş alana yerleştir.","Click a unit and deploy it\nin an empty space in your territory."
-BTN_FINISH_DEP,"YERLEŞİMİ BİTİR","FINISH DEPLOYMENT"
-BTN_UNIT_DEPLOY,"%s (%d)","%s (%d)"
-MSG_WAITING_OPPONENT,"Karşı tarafın dizilimi bitirmesi bekleniyor...","Waiting for opponent to finish deployment..."
-MSG_DEP_NORTH,"[center][color=#D96C3C][b]KUZEY DİZİLİMİ[/b][/color]\nBirliklerinizi A-J satırları arasına yerleştirin[/center]","[center][color=#D96C3C][b]NORTH DEPLOYMENT[/b][/color]\nDeploy your units between rows A-J[/center]"
-MSG_DEP_SOUTH,"[center][color=#D4AF37][b]GÜNEY DİZİLİMİ[/b][/color]\nBirliklerinizi K-T satırları arasına yerleştirin[/center]","[center][color=#D4AF37][b]SOUTH DEPLOYMENT[/b][/color]\nDeploy your units between rows K-T[/center]"
-MSG_TURN_INFO,"[center]SIRA: [color=%s][b]%s[/b][/color]\nKalan Hamle: [b]%d / 5[/b][/center]","[center]TURN: [color=%s][b]%s[/b][/color]\nMoves Left: [b]%d / 5[/b][/center]"
-MSG_UNIT_PARALYZED,"BİRİM FELÇ DURUMDA\nHareket Edemez!","UNIT PARALYZED\nCannot Move!"
-MSG_UNIT_STATS,"Sınıf: %s\nGüç (Sal/Sav): %d / %d\nMenzil: %d | Har: %d","Class: %s\nPower (Atk/Def): %d / %d\nRange: %d | Mov: %d"
-FACTION_NORTH,"KUZEY (BAKIR)","NORTH (COPPER)"
-FACTION_SOUTH,"GÜNEY (PİRİNÇ)","SOUTH (BRASS)"
-LOG_BATTLE_STARTED,"===============================\nSAVAŞ BAŞLADI!","===============================\nWAR HAS BEGUN!"
-LOG_HOST_STARTS,"Oyun Kurucusu (GÜNEY) Başlıyor!","Host (SOUTH) starts!"
-LOG_COMBAT_TARGET,"> ⚔️ SAVAŞ! Hedef: %s","> ⚔️ COMBAT! Target: %s"
-LOG_RESULT_RESISTED,"   🛡️ SONUÇ: DİRENME (Püskürtüldü)","   🛡️ RESULT: RESISTED (Repelled)"
-LOG_RESULT_RETREAT,"   🔙 SONUÇ: ÇEKİLME (Geri itildi)","   🔙 RESULT: RETREAT (Pushed back)"
-LOG_RESULT_DESTROYED,"   💥 SONUÇ: YOK OLMA (Düşman imha edildi!)","   💥 RESULT: DESTROYED (Enemy annihilated!)"
-LOG_ARSENAL_NORTH_DEST,"   ⚠️ KUZEY CEPHANELİĞİ YIKILDI!","   ⚠️ NORTH ARSENAL DESTROYED!"
-LOG_ARSENAL_SOUTH_DEST,"   ⚠️ GÜNEY CEPHANELİĞİ YIKILDI!","   ⚠️ SOUTH ARSENAL DESTROYED!"
-LOG_TURN_SWITCH,"----------------------------------\n>>> SIRA %s GEÇTİ <<<","----------------------------------\n>>> TURN PASSED TO %s <<<"
-FACTION_NAME_NORTH,"KUZEY'E","NORTH"
-FACTION_NAME_SOUTH,"GÜNEY'E","SOUTH"
-UNIT_INFANTRY,"Piyade","Infantry"
-UNIT_CAVALRY,"Süvari","Cavalry"
-UNIT_FOOT_ARTILLERY,"Yaya Topçu","Foot Artillery"
-UNIT_HORSE_ARTILLERY,"Atlı Topçu","Horse Artillery"
-UNIT_FOOT_RELAY,"Yaya Rölesi","Foot Relay"
-UNIT_HORSE_RELAY,"Atlı Rölesi","Horse Relay"
-UNIT_FOOT_RELAY_SHORT,"Yaya Röle","Foot Relay"
-UNIT_HORSE_RELAY_SHORT,"Atlı Röle","Horse Relay"
-MSG_ERR_PARALYZED,"⚠️ [HATA] Bu birim felç durumda! İletişim ağında değil.","⚠️ [ERROR] This unit is paralyzed! Not in communication network."
-MSG_ERR_OWN_TERRITORY,"Sadece kendi cephene (A-J veya K-T) yerleşim yapabilirsin!","You can only deploy in your own territory (A-J or K-T)!"
-MSG_ERR_MOUNTAIN,"Dağların üzerine birlik yerleştirilemez!","Units cannot be deployed on mountains!"
-LOG_DEPLOYMENT_FINISH,"Dizilimin tamamlandı. İstihbarat ağının (karşı oyuncunun) onayı bekleniyor...","Deployment complete. Waiting for intelligence network (opponent) confirmation..."
-LOG_ENEMY_READY,"Düşman dizilimini tamamladı!","Enemy has completed deployment!"
-LOG_DEP_NORTH_START,"KUZEY DİZİLİMİ BAŞLADI (A-J satırları aralığı).","NORTH DEPLOYMENT STARTED (rows A-J)."
-LOG_DEP_SOUTH_START,"GÜNEY DİZİLİMİ BAŞLADI (K-T satırları aralığı).","SOUTH DEPLOYMENT STARTED (rows K-T)."
-LOG_MOVE,"> Hareket: %s -> %s","> Move: %s -> %s"
-LOG_ARSENAL_NORTH_OCC,"   ⚠️ KUZEY CEPHANELİĞİ İŞGAL EDİLİP YIKILDI!","   ⚠️ NORTH ARSENAL OCCUPIED AND DESTROYED!"
-LOG_ARSENAL_SOUTH_OCC,"   ⚠️ GÜNEY CEPHANELİĞİ İŞGAL EDİLİP YIKILDI!","   ⚠️ SOUTH ARSENAL OCCUPIED AND DESTROYED!"
-LOBBY_DEVELOPER,"Geliştirici: Oğuz Karayemiş","Developer: Oğuz Karayemiş"
+keys,tr,en,fr
+LOBBY_TITLE,A GAME OF WAR,A GAME OF WAR,LE JEU DE LA GUERRE
+LOBBY_SUBTITLE,P2P Taktiksel Savaş Ağı,P2P Tactical War Network,Un Jeu de Guerre Tactique en P2P
+BTN_HOST,ODA KUR (Kurucu / Güney),CREATE ROOM (Host / South),CRÉEZ UN SERVEUR (Hôte / Sud)
+IP_PLACEHOLDER,Rakibin verdiği Oda Kodunu girin (Örn: A7B2),Enter Room Code from Host (e.g. A7B2),Entrez le code serveur de votre hôte (ex: A7B2)
+BTN_JOIN,KATIL (İstemci / Kuzey),JOIN (Client / North),REJOINDRE (invité / Nord)
+MSG_WAITING,Bekleniyor...,Waiting...,En attente...
+MSG_HOST_WAITING,Oda kuruldu. Kodunuz: %s. Rakip bekleniyor...,Room created. Code: %s. Waiting for opponent...,Terrain crée. Code: %s. En attente de votre adversaire...
+MSG_CONNECTING,Sinyal Sunucusuna Bağlanılıyor...,Connecting to Signaling Server...,Connection au serveur...
+MSG_CONNECTED,BAĞLANTI BAŞARILI! Savaş alanına geçiliyor...,CONNECTION SUCCESSFUL! Entering battlefield...,CONNEXION ÉTABLIE! Vous entrez sur le champ de bataille...
+MSG_CONN_FAILED,BAĞLANTI BAŞARISIZ! Kodu veya bağlantıyı kontrol edin.,CONNECTION FAILED! Check the code or connection.,LA CONNEXION A ÉCHOUÉE! Vérifiez votre code terrain ou votre connexion internet.
+BTN_REGEN_MAP,🔄 Haritayı Yeniden Üret,🔄 Regenerate Map,🔄 Générez un nouveau terrain
+TITLE_ACTIVE_SEL,--- AKTİF SEÇİM ---,--- ACTIVE SELECTION ---,---SÉLECTION ACTIVE ---
+MSG_WAITING_SELECTION,Bekleniyor...\nHaritadan bir birim seçin.,Waiting...\nSelect a unit from the map.,En attente...\nSélectionnez une unité sur le terrain. 
+TITLE_TAC_LOG,--- TAKTİKSEL KAYIT ---,--- TACTICAL LOG ---,--- JOURNAL TACTIQUE ---
+TITLE_UNIT_INV,-- BİRLİK ENVANTERİ --,-- UNIT INVENTORY --,-- INVENTAIRE DE VOS UNITÉS --
+DESC_UNIT_INV,Birliğe tıkla ve cephendeki\n(kendi yarı alanındaki) boş alana yerleştir.,Click a unit and deploy it\nin an empty space in your territory.,Cliquez sur une unité et déployez-la\nsur une case vide de votre territoire.
+BTN_FINISH_DEP,YERLEŞİMİ BİTİR,FINISH DEPLOYMENT,DÉPLOIEMENT TERMINÉ
+BTN_UNIT_DEPLOY,%s (%d),%s (%d),%s (%d)
+MSG_WAITING_OPPONENT,Karşı tarafın dizilimi bitirmesi bekleniyor...,Waiting for opponent to finish deployment...,En attente de la fin du déploiement de votre adversaire...
+MSG_DEP_NORTH,[center][color=#D96C3C][b]KUZEY DİZİLİMİ[/b][/color]\nBirliklerinizi A-J satırları arasına yerleştirin[/center],[center][color=#D96C3C][b]NORTH DEPLOYMENT[/b][/color]\nDeploy your units between rows A-J[/center],[center][color=#D96C3C][b]DÉPLOIEMENT NORD[/b][/color]\nDéployez vos unités entre les lignes A à J[/center]
+MSG_DEP_SOUTH,[center][color=#D4AF37][b]GÜNEY DİZİLİMİ[/b][/color]\nBirliklerinizi K-T satırları arasına yerleştirin[/center],[center][color=#D4AF37][b]SOUTH DEPLOYMENT[/b][/color]\nDeploy your units between rows K-T[/center],[center][color=#D4AF37][b]DÉPLOIEMENT SUD[/b][/color]\nDéployez vos unités entre les lignes K à T[/center]
+MSG_TURN_INFO,[center]SIRA: [color=%s][b]%s[/b][/color]\nKalan Hamle: [b]%d / 5[/b][/center],[center]TURN: [color=%s][b]%s[/b][/color]\nMoves Left: [b]%d / 5[/b][/center],[center]TOUR EN COUR: [color=%s][b]%s[/b][/color]\nCoups restants: [b]%d / 5[/b][/center]
+MSG_UNIT_PARALYZED,BİRİM FELÇ DURUMDA\nHareket Edemez!,UNIT PARALYZED\nCannot Move!,UNITÉ PARALYSÉE\nMouvements impossibles!
+MSG_UNIT_STATS,Sınıf: %s\nGüç (Sal/Sav): %d / %d\nMenzil: %d | Har: %d,Class: %s\nPower (Atk/Def): %d / %d\nRange: %d | Mov: %d,Unité: %s\nAttributs (Att/Def): %d / %d\nPortée: %d | Mouv: %d
+FACTION_NORTH,KUZEY (BAKIR),NORTH (COPPER),NORD (CUIVRE)
+FACTION_SOUTH,GÜNEY (PİRİNÇ),SOUTH (BRASS),SUD (LAITON)
+LOG_BATTLE_STARTED,Hata:510,Hata:510,#ERREUR
+LOG_HOST_STARTS,Oyun Kurucusu (GÜNEY) Başlıyor!,Host (SOUTH) starts!,L'hôte (SUD) ouvre la partie!
+LOG_COMBAT_TARGET,> ⚔️ SAVAŞ! Hedef: %s,> ⚔️ COMBAT! Target: %s,> ⚔️ ATTAQUE! Cible: %s
+LOG_RESULT_RESISTED,   🛡️ SONUÇ: DİRENME (Püskürtüldü),   🛡️ RESULT: RESISTED (Repelled),   🛡️ RÉSULTAT: A RÉSISTER (Assaut repoussé)
+LOG_RESULT_RETREAT,   🔙 SONUÇ: ÇEKİLME (Geri itildi),   🔙 RESULT: RETREAT (Pushed back),  🔙 RÉSULTAT: RETRAITE (A abandonné la case)
+LOG_RESULT_DESTROYED,   💥 SONUÇ: YOK OLMA (Düşman imha edildi!),   💥 RESULT: DESTROYED (Enemy annihilated!),   💥 RÉSULTAT: DÉTRUITE (Armée adverse détruite!)
+LOG_ARSENAL_NORTH_DEST,   ⚠️ KUZEY CEPHANELİĞİ YIKILDI!,   ⚠️ NORTH ARSENAL DESTROYED!,   ⚠️ ARSENAL NORD DÉTRUIT!
+LOG_ARSENAL_SOUTH_DEST,   ⚠️ GÜNEY CEPHANELİĞİ YIKILDI!,   ⚠️ SOUTH ARSENAL DESTROYED!,  ⚠️ ARSENAL SUD DÉTRUIT!
+LOG_TURN_SWITCH,----------------------------------\n>>> SIRA %s GEÇTİ <<<,----------------------------------\n>>> TURN PASSED TO %s <<<,----------------------------------\n>>> AU TOUR DU %s <<<
+FACTION_NAME_NORTH,KUZEY'E,NORTH,NORD 
+FACTION_NAME_SOUTH,GÜNEY'E,SOUTH,SUD
+UNIT_INFANTRY,Piyade,Infantry,Infanterie
+UNIT_CAVALRY,Süvari,Cavalry,Cavalerie
+UNIT_FOOT_ARTILLERY,Yaya Topçu,Foot Artillery,Artillerie à pied
+UNIT_HORSE_ARTILLERY,Atlı Topçu,Horse Artillery,Artillerie à cheval
+UNIT_FOOT_RELAY,Yaya Rölesi,Foot Relay,Unité de transmission à pied 
+UNIT_HORSE_RELAY,Atlı Rölesi,Horse Relay,Unité de transmission à cheval
+UNIT_FOOT_RELAY_SHORT,Yaya Röle,Foot Relay,Unité de transmission à pied 
+UNIT_HORSE_RELAY_SHORT,Atlı Röle,Horse Relay,Unité de transmission à cheval
+MSG_ERR_PARALYZED,⚠️ [HATA] Bu birim felç durumda! İletişim ağında değil.,⚠️ [ERROR] This unit is paralyzed! Not in communication network.,⚠️ [ERREUR] Cette unité est paralysée! Hors du champ de transmission.
+MSG_ERR_OWN_TERRITORY,Sadece kendi cephene (A-J veya K-T) yerleşim yapabilirsin!,You can only deploy in your own territory (A-J or K-T)!,Vous ne pouvez déployer vos unités que sur votre territoire (A à J ou K à T)!
+MSG_ERR_MOUNTAIN,Dağların üzerine birlik yerleştirilemez!,Units cannot be deployed on mountains!,Les unités de ne peuvent être déployées sur les cases-montagnes!
+LOG_DEPLOYMENT_FINISH,Dizilimin tamamlandı. İstihbarat ağının (karşı oyuncunun) onayı bekleniyor...,Deployment complete. Waiting for intelligence network (opponent) confirmation...,Déploiement terminé. En attente de confirmation par la transmission adverse.
+LOG_ENEMY_READY,Düşman dizilimini tamamladı!,Enemy has completed deployment!,L'adversaire a terminé son déploiement!
+LOG_DEP_NORTH_START,KUZEY DİZİLİMİ BAŞLADI (A-J satırları aralığı).,NORTH DEPLOYMENT STARTED (rows A-J).,LE DÉPLOIEMENT NORD A COMMENCÉ (Lignes A à J)
+LOG_DEP_SOUTH_START,GÜNEY DİZİLİMİ BAŞLADI (K-T satırları aralığı).,SOUTH DEPLOYMENT STARTED (rows K-T).,LE DÉPLOIEMENT SUD A COMMENCÉ (Lignes A à J)
+LOG_MOVE,> Hareket: %s -> %s,> Move: %s -> %s,> Coup: %s -> %s
+LOG_ARSENAL_NORTH_OCC,   ⚠️ KUZEY CEPHANELİĞİ İŞGAL EDİLİP YIKILDI!,   ⚠️ NORTH ARSENAL OCCUPIED AND DESTROYED!,   ⚠️ ARSENAL NORD OCCUPÉ ET DÉTRUIT!
+LOG_ARSENAL_SOUTH_OCC,   ⚠️ GÜNEY CEPHANELİĞİ İŞGAL EDİLİP YIKILDI!,   ⚠️ SOUTH ARSENAL OCCUPIED AND DESTROYED!,   ⚠️ ARSENAL SUD OCCUPÉ ET DÉTRUIT!
+LOBBY_DEVELOPER,Geliştirici: Oğuz Karayemiş,Developer: Oğuz Karayemiş,Développeur: Oğuz Karayemiş
+BTN_END_TURN,[TURU BİTİR],[END TURN],[FIN DU TOUR]
+LOG_AUTO_COMBAT_HEADER,--- SAVAŞ AŞAMASI ---,--- COMBAT PHASE ---,--- PHASE DE COMBAT ---
+LOG_ATTACK_SUMMARY,⚔️ %s → Saldırı: %d vs Savunma: %d,⚔️ %s → Attack: %d vs Defense: %d,⚔️ %s → Attaque: %d vs Défense: %d
+LOG_NO_COMBAT,Menzilde düşman yok.,No enemies in range.,Aucun ennemi à portée.
+LOG_RETREAT_TO,🔙 %s → %s konumuna çekildi,🔙 %s retreated to %s,🔙 %s s'est replié vers %s
+LOG_RETREAT_BLOCKED,💀 Çekilecek yer yok! Birim imha edildi!,💀 No retreat possible! Unit destroyed!,💀 Retraite impossible! Unité détruite!
+MSG_VICTORY,"[center][color=%s][b]%s KAZANDI![/b][/color][/center]","[center][color=%s][b]%s WINS![/b][/color][/center]","[center][color=%s][b]%s A GAGNÉ![/b][/color][/center]"
+MSG_VICTORY_DESC,Tüm düşman cephanelikleri düşürüldü.,All enemy arsenals have fallen.,Tous les arsenaux ennemis sont tombés.
+BTN_SOLO_TEST,SOLO TEST (Ağ Bağlantısız),SOLO TEST (No Network),TEST SOLO (Sans reseau)

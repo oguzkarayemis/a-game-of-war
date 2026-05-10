@@ -92,18 +92,33 @@ func _ready():
 	var lang_btn = OptionButton.new()
 	lang_btn.add_item("English", 0)
 	lang_btn.add_item("Türkçe", 1)
+	lang_btn.add_item("Français", 2)
 	
 	# Set current selection based on OS language if possible, else English
 	var os_locale = TranslationServer.get_locale()
 	if os_locale.begins_with("tr"):
 		lang_btn.select(1)
 		_on_language_selected(1)
+	elif os_locale.begins_with("fr"):
+		lang_btn.select(2)
+		_on_language_selected(2)
 	else:
 		lang_btn.select(0)
 		_on_language_selected(0)
 		
 	lang_btn.item_selected.connect(_on_language_selected)
 	lang_box.add_child(lang_btn)
+	
+	btn_vbox.add_child(HSeparator.new())
+	
+	# Solo Test Butonu
+	var solo_btn = Button.new()
+	solo_btn.text = "BTN_SOLO_TEST"
+	solo_btn.custom_minimum_size = Vector2(0, 50)
+	solo_btn.add_theme_font_size_override("font_size", 18)
+	solo_btn.modulate = Color(0.6, 0.6, 0.7)
+	solo_btn.pressed.connect(_on_solo_pressed)
+	btn_vbox.add_child(solo_btn)
 	
 	# Geliştirici Kredisi
 	var dev_lbl = Label.new()
@@ -118,6 +133,8 @@ func _on_language_selected(index: int):
 		NetworkManager.change_language("en")
 	elif index == 1:
 		NetworkManager.change_language("tr")
+	elif index == 2:
+		NetworkManager.change_language("fr")
 	
 	# Placeholder text manually update since it's not auto-translated like text
 	code_input.placeholder_text = tr("IP_PLACEHOLDER")
@@ -161,3 +178,8 @@ func _on_connection_failed():
 	code_input.editable = true
 	status_lbl.text = "MSG_CONN_FAILED"
 	status_lbl.modulate = Color(1.0, 0.2, 0.2)
+
+func _on_solo_pressed():
+	NetworkManager.is_solo_mode = true
+	NetworkManager.is_host = true
+	get_tree().change_scene_to_file("res://main.tscn")
