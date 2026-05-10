@@ -19,6 +19,7 @@ A digital, peer-to-peer multiplayer adaptation of Guy Debord's 1978 tabletop boa
 
 | Platform | File | Notes |
 |----------|------|-------|
+| 🐧 Linux (Debian/Ubuntu) | `A_Game_of_War_amd64.deb` | Install via `sudo apt install ./A_Game_of_War_amd64.deb` |
 | 🐧 Linux (x86_64) | `A_Game_of_War_linux.zip` | Extract, run `.x86_64` |
 | 🪟 Windows (x86_64) | `A_Game_of_War_windows.zip` | Extract, run `.exe` |
 | 🤖 Android | `A_Game_of_War.apk` | Enable "Install from unknown sources" |
@@ -117,6 +118,7 @@ Une adaptation vidéoludique, en peer-to-peer, du jeu de plateau **« Le Jeu de 
 
 | Plateforme | Fichier | Notes |
 |------------|---------|-------|
+| 🐧 Linux (Debian/Ubuntu) | `A_Game_of_War_amd64.deb` | Installer via `sudo apt install ./A_Game_of_War_amd64.deb` |
 | 🐧 Linux (x86_64) | `A_Game_of_War_linux.zip` | Extraire, lancer `.x86_64` |
 | 🪟 Windows (x86_64) | `A_Game_of_War_windows.zip` | Extraire, lancer `.exe` |
 | 🤖 Android | `A_Game_of_War.apk` | Activer « Sources inconnues » |
@@ -215,6 +217,7 @@ Guy Debord'un 1978 tarihli masa oyunu **"A Game of War"** *(Le Jeu de la Guerre)
 
 | Platform | Dosya | Notlar |
 |----------|-------|--------|
+| 🐧 Linux (Debian/Ubuntu) | `A_Game_of_War_amd64.deb` | `sudo apt install ./A_Game_of_War_amd64.deb` ile kurun |
 | 🐧 Linux (x86_64) | `A_Game_of_War_linux.zip` | Çıkart, `.x86_64` dosyasını çalıştır |
 | 🪟 Windows (x86_64) | `A_Game_of_War_windows.zip` | Çıkart, `.exe` dosyasını çalıştır |
 | 🤖 Android | `A_Game_of_War.apk` | "Bilinmeyen kaynaklardan yükleme"yi etkinleştir |
