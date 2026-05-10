@@ -54,7 +54,7 @@ A digital, peer-to-peer multiplayer adaptation of Guy Debord's 1978 tabletop boa
 
 <p align="center">
   <img src="screenshots/Screenshot 5.png" width="960"/><br/>
-  <sub>Battle underway — both armies on the board, North (silver) vs South (brass)</sub>
+  <sub>Battle underway — both armies on the board, North (copper) vs South (brass)</sub>
 </p>
 
 ### Overview
@@ -153,7 +153,7 @@ Une adaptation vidéoludique, en peer-to-peer, du jeu de plateau **« Le Jeu de 
 
 <p align="center">
   <img src="screenshots/Screenshot 5.png" width="960"/><br/>
-  <sub>Bataille en cours — les deux armées sont visibles sur le terrain, Nord (Argent) contre Sud (Laiton)</sub>
+  <sub>Bataille en cours — les deux armées sont visibles sur le terrain, Nord (Cuivre) contre Sud (Laiton)</sub>
 </p>
 
 ### Description
@@ -252,7 +252,7 @@ Guy Debord'un 1978 tarihli masa oyunu **"A Game of War"** *(Le Jeu de la Guerre)
 
 <p align="center">
   <img src="screenshots/Screenshot 5.png" width="960"/><br/>
-  <sub>Savaş devam ediyor — her iki ordu da tahtada, Kuzey (gümüş) vs Güney (pirinç)</sub>
+  <sub>Savaş devam ediyor — her iki ordu da tahtada, Kuzey (bakır) vs Güney (pirinç)</sub>
 </p>
 
 ### Genel Bakış
