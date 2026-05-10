@@ -15,7 +15,7 @@ A digital, peer-to-peer multiplayer adaptation of Guy Debord's 1978 tabletop boa
 
 ### Download
 
-> **v0.1.2-alpha** — First playable release. Requires an active internet connection for matchmaking.
+> Requires an active internet connection for P2P matchmaking, or you can use the "Solo Test" mode to test mechanics locally against a randomized enemy deployment.
 
 | Platform | File | Notes |
 |----------|------|-------|
@@ -69,6 +69,7 @@ This project reconstructs Debord's original fixed map within a **Brutalist / Ind
 - **Deterministic Combat:** No RNG. Every engagement is resolved by summing the offensive and defensive strength of all units in range.
 - **Communication Lines (BFS):** Units must maintain an unbroken line back to their Arsenal to act. Mountains block signals; Relay units propagate them.
 - **WebRTC P2P Multiplayer:** Direct peer-to-peer connection brokered by a lightweight Node.js signaling server. Once connected, all game data flows directly between players.
+- **Solo Test Mode:** Deploys a randomized enemy army, allowing you to test mechanics and play against yourself without a network connection.
 - **Simultaneous Blind Deployment:** Both players deploy their armies independently. Neither side sees the other's formation until the battle begins.
 - **Cross-Platform:** Linux, Windows, and Android. A Linux host can play against an Android client without modification.
 
@@ -112,7 +113,7 @@ Une adaptation vidéoludique, en peer-to-peer, du jeu de plateau **« Le Jeu de 
 
 ### Téléchargement
 
-> **v0.1.2-alpha** — Première version jouable. Nécessite une connexion internet active pour le matchmaking.
+> Nécessite une connexion internet active pour le matchmaking P2P, ou vous pouvez utiliser le mode "Solo Test" pour tester les mécaniques localement contre un déploiement ennemi aléatoire.
 
 | Plateforme | Fichier | Notes |
 |------------|---------|-------|
@@ -166,6 +167,7 @@ Ce projet reconstruit le plateau originellement pensé par Debord dans une **est
 - **Combat déterministe :** Aucun RNG. Chaque tour se joue en utilisant la totalité des forces défensives et offensives des unités présentes.
 - **Lignes de transmissions :** Les unités doivent maintenir une ligne de transmission ininterrompue avec leur arsenal pour agir. Les cases-montagnes bloquent le signal ; les unités de transmissions les propagent.
 - **WebRTC P2P multijoueurs :** Connexion directe en peer-to-peer maintenue par un serveur de signalisation en Node.js léger. Une fois connectées, les données de chaque partie sont échangées directement entre les joueurs.
+- **Mode Solo Test :** Déploie une armée ennemie aléatoire, vous permettant de tester les mécaniques et de jouer seul sans connexion réseau.
 - **Déploiement simultané à l'aveugle :** Chaque joueur déploie ses unités indépendamment. Les joueurs ne découvrent les déploiements adverses qu'au début de la partie.
 - **Multiplateforme :** Linux, Windows et Android. Un utilisateur Linux peut jouer contre un utilisateur Android sans modification nécessaire.
 
@@ -209,7 +211,7 @@ Guy Debord'un 1978 tarihli masa oyunu **"A Game of War"** *(Le Jeu de la Guerre)
 
 ### İndirme
 
-> **v0.1.2-alpha** — İlk oynanabilir sürüm. Eşleşme için aktif internet bağlantısı gerektirir.
+> P2P Eşleşme için aktif internet bağlantısı gerektirir, veya ağ bağlantısı olmadan mekanikleri test etmek için "Solo Test" modunu kullanabilirsiniz.
 
 | Platform | Dosya | Notlar |
 |----------|-------|--------|
@@ -263,6 +265,7 @@ Bu proje, Debord'un orijinal sabit haritasını **Brütalist / Endüstriyel 3D e
 - **Deterministik Savaş:** RNG yok. Her çatışma, menzildeki tüm birimlerin saldırı ve savunma güçlerinin toplamıyla çözümlenir.
 - **İletişim Hatları (BFS):** Birimler, harekete geçebilmek için cephaneliklerine kesintisiz bir hat sürdürmelidir. Dağlar sinyali keser; Röle birimleri sinyali iletir.
 - **WebRTC P2P Çok Oyunculu:** Hafif bir Node.js sinyal sunucusu aracılığıyla kurulan doğrudan eşler arası bağlantı. Bağlantı sağlandıktan sonra tüm oyun verileri doğrudan oyuncular arasında akar.
+- **Solo Test Modu:** Rastgele bir düşman ordusu konuşlandırarak, ağ bağlantısı olmadan mekanikleri test etmenize ve kendi kendinize oynamanıza olanak tanır.
 - **Eşzamanlı Gizli Dizilim:** Her iki oyuncu da ordularını bağımsız olarak konuşlandırır. Savaş başlayana kadar hiçbir taraf diğerinin düzenini göremez.
 - **Çapraz Platform:** Linux, Windows ve Android. Bir Linux ana bilgisayar, herhangi bir değişiklik yapmadan bir Android istemciye karşı oynayabilir.
 
