@@ -42,8 +42,10 @@ func _process(_delta):
 			var packet = ws.get_packet()
 			var msg_str = packet.get_string_from_utf8()
 			var json = JSON.parse_string(msg_str)
-			if json != null:
+			if json != null and typeof(json) == TYPE_DICTIONARY:
 				_handle_signaling_message(json)
+			else:
+				push_error("Invalid JSON received or not a dictionary: " + msg_str)
 				
 	elif state == WebSocketPeer.STATE_CLOSED:
 		if is_connecting or is_connected_to_signaling:
