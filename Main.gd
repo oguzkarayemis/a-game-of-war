@@ -636,30 +636,45 @@ func _get_valid_moves(unit: Unit) -> Array:
 
 @rpc("any_peer", "call_local")
 func sync_move(from_x: float, from_y: float, to_x: float, to_y: float):
+	var sender_id = multiplayer.get_remote_sender_id()
+	if sender_id != 0:
+		var expected_faction = Unit.Faction.SOUTH if sender_id == 1 else Unit.Faction.NORTH
+		if current_turn != expected_faction:
+			return
+
 	var unit = _get_unit_at(from_x, from_y)
 	if unit == null: return
 
 	_log(tr("LOG_MOVE") % [str(unit.grid_pos), str(Vector2(to_x, to_y))])
 	unit.grid_pos = Vector2(to_x, to_y)
 
-	# Cephanelik işgali kontrolü
-	var terrain = board.get_terrain(int(to_x), int(to_y))
-	if terrain == Board.Terrain.ARSENAL_NORTH and unit.faction == Unit.Faction.SOUTH:
-		_log(tr("LOG_ARSENAL_NORTH_OCC"))
-		board.set_terrain(int(to_x), int(to_y), Board.Terrain.PLAIN)
-		if _check_victory():
-			CommunicationManager.update_communication(board, units)
-			grid_visualizer.draw_units(units)
-			return
-	elif terrain == Board.Terrain.ARSENAL_SOUTH and unit.faction == Unit.Faction.NORTH:
-		_log(tr("LOG_ARSENAL_SOUTH_OCC"))
-		board.set_terrain(int(to_x), int(to_y), Board.Terrain.PLAIN)
-		if _check_victory():
-			CommunicationManager.update_communication(board, units)
-			grid_visualizer.draw_units(units)
-			return
+	if _check_arsenal_destruction(int(to_x), int(to_y), unit.faction, false):
+		CommunicationManager.update_communication(board, units)
+		grid_visualizer.draw_units(units)
+		return
 
 	_end_action()
+
+func _check_arsenal_destruction(x: int, y: int, faction: int, is_combat: bool) -> bool:
+	var terrain = board.get_terrain(x, y)
+
+	if terrain == Board.Terrain.ARSENAL_NORTH and faction == Unit.Faction.SOUTH:
+		if is_combat:
+			_log(tr("LOG_ARSENAL_NORTH_DEST"))
+		else:
+			_log(tr("LOG_ARSENAL_NORTH_OCC"))
+		board.set_terrain(x, y, Board.Terrain.PLAIN)
+		return _check_victory()
+
+	elif terrain == Board.Terrain.ARSENAL_SOUTH and faction == Unit.Faction.NORTH:
+		if is_combat:
+			_log(tr("LOG_ARSENAL_SOUTH_DEST"))
+		else:
+			_log(tr("LOG_ARSENAL_SOUTH_OCC"))
+		board.set_terrain(x, y, Board.Terrain.PLAIN)
+		return _check_victory()
+
+	return false
 
 func _end_action():
 	moves_left -= 1
@@ -685,6 +700,12 @@ func _on_end_turn_pressed():
 
 @rpc("any_peer", "call_local")
 func sync_end_turn():
+	var sender_id = multiplayer.get_remote_sender_id()
+	if sender_id != 0:
+		var expected_faction = Unit.Faction.SOUTH if sender_id == 1 else Unit.Faction.NORTH
+		if current_turn != expected_faction:
+			return
+
 	_end_turn_phase()
 
 # ==============================
@@ -734,17 +755,16 @@ func _resolve_end_of_turn_combat():
 				units_to_remove.append(defender)
 
 	# Yok edilen birimleri kaldır
+	var arsenal_destroyed = false
 	for defender in units_to_remove:
 		# Cephanelik üzerindeyse cephanelik de düşer
 		var pos = defender.grid_pos
-		var terrain = board.get_terrain(int(pos.x), int(pos.y))
-		if terrain == Board.Terrain.ARSENAL_NORTH and current_turn == Unit.Faction.SOUTH:
-			board.set_terrain(int(pos.x), int(pos.y), Board.Terrain.PLAIN)
-			_log(tr("LOG_ARSENAL_NORTH_DEST"))
-		elif terrain == Board.Terrain.ARSENAL_SOUTH and current_turn == Unit.Faction.NORTH:
-			board.set_terrain(int(pos.x), int(pos.y), Board.Terrain.PLAIN)
-			_log(tr("LOG_ARSENAL_SOUTH_DEST"))
+		if _check_arsenal_destruction(int(pos.x), int(pos.y), current_turn, true):
+			arsenal_destroyed = true
 		units.erase(defender)
+
+	if arsenal_destroyed:
+		return
 
 	# Zorunlu çekilmeleri uygula
 	for retreat in retreats_to_apply:
