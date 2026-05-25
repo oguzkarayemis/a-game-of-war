@@ -91,3 +91,10 @@ func get_attack_against(target_pos: Vector2, current_terrain: int) -> int:
 		return 4 # Uzaktan yaya saldırısı
 	
 	return base_attack
+
+# Gets a unit at a specific grid position from an array of units
+static func get_unit_at(pos: Vector2, units: Array) -> Unit:
+	for u in units:
+		if u.grid_pos.x == pos.x and u.grid_pos.y == pos.y:
+			return u
+	return null
