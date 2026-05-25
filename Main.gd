@@ -493,7 +493,7 @@ func _process_grid_click(x: int, y: int):
 	if x < 0 or x >= Board.WIDTH or y < 0 or y >= Board.HEIGHT:
 		return
 		
-	var clicked_unit = _get_unit_at(x, y)
+	var clicked_unit = Unit.get_unit_at(Vector2(x, y), units)
 	
 	# YERLEŞİM AŞAMASI (DEPLOYMENT) TIKLAMALARI
 	if current_state == GameState.DEPLOYMENT_NORTH or current_state == GameState.DEPLOYMENT_SOUTH:
@@ -624,7 +624,7 @@ func _get_valid_moves(unit: Unit) -> Array:
 						var terrain = board.get_terrain(int(next_pos.x), int(next_pos.y))
 						if terrain != Board.Terrain.MOUNTAIN:
 							visited[key] = true
-							var occupant = _get_unit_at(next_pos.x, next_pos.y)
+							var occupant = Unit.get_unit_at(next_pos, units)
 							if occupant == null:
 								valid_moves.append(next_pos)
 								queue.append({"pos": next_pos, "steps": current.steps + 1})
@@ -642,7 +642,7 @@ func sync_move(from_x: float, from_y: float, to_x: float, to_y: float):
 		if current_turn != expected_faction:
 			return
 
-	var unit = _get_unit_at(from_x, from_y)
+	var unit = Unit.get_unit_at(Vector2(from_x, from_y), units)
 	if unit == null: return
 
 	_log(tr("LOG_MOVE") % [str(unit.grid_pos), str(Vector2(to_x, to_y))])
@@ -807,7 +807,7 @@ func _execute_forced_retreat(defender: Unit, attackers: Array):
 		if board.get_terrain(int(target.x), int(target.y)) == Board.Terrain.MOUNTAIN:
 			continue
 		# Herhangi bir birim var mı? (Dost VEYA düşman — tamamen boş olmalı)
-		if _get_unit_at(target.x, target.y) != null:
+		if Unit.get_unit_at(target, units) != null:
 			continue
 
 		# Geçerli çekilme karesi bulundu
@@ -881,12 +881,6 @@ func _switch_turn():
 	
 	moves_left = 5
 	_update_turn_ui()
-
-func _get_unit_at(x: float, y: float) -> Unit:
-	for u in units:
-		if u.grid_pos.x == x and u.grid_pos.y == y:
-			return u
-	return null
 
 func _setup_camera_and_light():
 	var camera = Camera3D.new()

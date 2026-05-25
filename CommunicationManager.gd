@@ -76,7 +76,7 @@ static func _cast_communication_lines(board: Board, units: Array, faction: int, 
 				break
 				
 			# Bu karede bir birim var mı?
-			var unit_at_pos = _get_unit_at(current_pos, units)
+			var unit_at_pos = Unit.get_unit_at(current_pos, units)
 			if unit_at_pos != null:
 				if unit_at_pos.faction == faction:
 					# Dost birime hat ulaştı
@@ -107,19 +107,12 @@ static func _get_arsenal_positions(board: Board, faction: int) -> Array:
 				positions.append(Vector2(x, y))
 	return positions
 
-# Belirli bir koordinattaki birimi döndürür
-static func _get_unit_at(pos: Vector2, units: Array) -> Unit:
-	for u in units:
-		if u.grid_pos == pos:
-			return u
-	return null
-
 # Belirli bir koordinatın 8 yönündeki dost birlikleri döndürür
 static func _get_adjacent_friendly_units(pos: Vector2, units: Array, faction: int) -> Array:
 	var adjacent = []
 	for dir in DIRECTIONS:
 		var check_pos = pos + dir
-		var u = _get_unit_at(check_pos, units)
+		var u = Unit.get_unit_at(check_pos, units)
 		if u != null and u.faction == faction:
 			adjacent.append(u)
 	return adjacent

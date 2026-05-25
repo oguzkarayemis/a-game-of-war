@@ -107,9 +107,3 @@ static func _has_line_of_sight(board: Board, from_pos: Vector2, to_pos: Vector2)
 			y0 += sy
 
 	return true
-
-static func _get_unit_at(units: Array, x: float, y: float) -> Unit:
-	for u in units:
-		if u.grid_pos.x == x and u.grid_pos.y == y:
-			return u
-	return null
